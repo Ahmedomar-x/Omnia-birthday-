@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تهنئة عيد ميلاد</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #3D3DC4, #AA2525);
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+    }
+
+    .login-container, .message-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      width: 350px;
+      text-align: center;
+      display: none;
+    }
+
+    .login-container.active,
+    .message-container.active {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 3px solid #fbd46d;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #fbd46d;
+      font-size: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #fbd46d;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ffe17d;
+    }
+
+    .message-box {
+      opacity: 0;
+      animation: scaleIn 1s ease forwards;
+    }
+
+    .message-box h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #fbd46d;
+    }
+
+    .message-box p {
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .balloons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 20px;
+      height: 30px;
+      background-color: red;
+      border-radius: 50% 50% 45% 45%;
+      animation: floatUp 6s linear infinite;
+    }
+
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: gold;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0}
+      to {opacity: 1}
+    }
+
+    @keyframes scaleIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -40px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { bottom: 110vh; opacity: 0; }
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container active" id="loginBox">
+    <div class="profile-pic">
+      <img src="Omnia.jpg" alt="Omnia">
+    </div>
+    <h2>Login omnia birthday</h2>
+    <input type="text" id="nameInput" placeholder="اكتبي اسمك">
+    <input type="text" id="dateInput" placeholder="تاريخ ميلادك يبت)">
+    <button onclick="checkLogin()">دخول</button>
+  </div>
+
+  <div class="message-container" id="messageBox">
+    <div class="message-box">
+      <h2>🎉 كل سنة وانت طيب ي صحبي   🎉</h2>
+      <p id="typingText"></p>
+    </div>
+  </div>
+
+  <div class="balloons" id="balloonArea"></div>
+
+  <script>
+    const messageText = `يوم 4-8 مش يوم عادي، ده يوم ميلاد امنية😂 ♥️
+كل سنة وانت طيب وبخير ي صحبي وسنيناكت كتير في كرم الله وانت محققة كل اللي بتتمنه ربنا يحققلك كل اللي بتتمنيه، ويخليكي دايمًا مبسوطة 
+عيد ميلاد سعيد يا اخويا🌚♥️🌹`;
+
+    function checkLogin() {
+      const name = document.getElementById("nameInput").value.trim().toLowerCase();
+      const date = document.getElementById("dateInput").value.trim();
+      if (name === "omnia" && date === "4-8") {
+        document.getElementById("loginBox").classList.remove("active");
+        document.getElementById("messageBox").classList.add("active");
+        showEffects();
+        typeMessage();
+      } else {
+        alert("الاسم أو تاريخ الميلاد غير صحيح 🥲");
+      }
+    }
+
+    function showEffects() {
+      const msg = document.querySelector(".message-box");
+      msg.style.opacity = "1";
+
+      const balloons = document.getElementById("balloonArea");
+      for (let i = 0; i < 30; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        b.style.animationDuration = 4 + Math.random() * 3 + "s";
+        balloons.appendChild(b);
+      }
+
+      for (let i = 0; i < 20; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.top = Math.random() * 100 + "vh";
+        f.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+      }
+    }
+
+    function typeMessage() {
+      const target = document.getElementById("typingText");
+      let i = 0;
+      const speed = 50; // سرعة الكتابة
+      function type() {
+        if (i < messageText.length) {
+          target.innerHTML += messageText[i];
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+  </script>
+
+</body>
+</html>
